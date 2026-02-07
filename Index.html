@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Day 🌹 | For Anushka</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(180deg,#14001c,#060009);
+  color:#fff;
+  overflow:hidden;
+}
+
+/* INTRO LETTER */
+#intro{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,#0b0012,#050008);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+.envelope{
+  width:240px;height:160px;
+  background:#ff6fae;
+  border-radius:14px;
+  position:relative;
+  cursor:pointer;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.envelope::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#ff9bcf;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+}
+.envelope-text{
+  position:absolute;
+  bottom:-55px;
+  width:100%;
+  text-align:center;
+  opacity:.9;
+}
+
+/* ROSE PETALS */
+.petals span{
+  position:fixed;
+  top:-20px;
+  animation:fall linear infinite;
+  font-size:18px;
+  opacity:.7;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg)}
+}
+
+/* CONTENT */
+#content{
+  display:none;
+  height:100vh;
+  overflow-y:auto;
+}
+.section{
+  min-height:100vh;
+  padding:36px 22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+h1{font-size:28px;margin:14px 0;color:#ff7aa8}
+h2{font-size:22px;margin:14px 0}
+p{font-size:17px;line-height:1.9;opacity:.93}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  gap:20px;
+  margin-top:30px;
+}
+button{
+  padding:14px 32px;
+  font-size:18px;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+}
+.yes{background:#ff7aa8;color:#000}
+.no{background:#2a2a2a;color:#fff}
+
+/* YES RESULT */
+#yesResult{
+  display:none;
+}
+.name{
+  font-size:30px;
+  margin-top:12px;
+  color:#ff7aa8;
+}
+.rizz{
+  font-style:italic;
+  opacity:.9;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" onclick="openLetter()">
+  <div class="envelope">
+    <div class="envelope-text">Tap to open 🌹</div>
+  </div>
+</div>
+
+<div class="petals"></div>
+
+<!-- MAIN CONTENT -->
+<div id="content">
+
+<div class="section">
+  <h1>Happy Rose Day 🌹</h1>
+  <p>
+    Roses are usually red.<br>
+    Some are soft pink.<br><br>
+    But today…<br>
+    this one is just a feeling.
+  </p>
+</div>
+
+<div class="section">
+  <p>
+    Some people don’t need roses.<br>
+    Their presence already feels like one.
+  </p>
+  <p class="rizz">
+    And somehow… you managed that<br>
+    without even trying.
+  </p>
+  <h1>Anushka</h1>
+</div>
+
+<div class="section">
+  <p>
+    I like how conversations with you<br>
+    never feel forced.
+  </p>
+  <p>
+    Like the universe quietly saying,<br>
+    “Yeah… this feels right.”
+  </p>
+  <p class="rizz">
+    If comfort had a feeling,<br>
+    it would probably feel like you.
+  </p>
+</div>
+
+<div class="section">
+  <p>
+    This isn’t a loud confession.<br>
+    It’s a gentle one.
+  </p>
+  <p class="rizz">
+    The kind you feel more than you hear.
+  </p>
+</div>
+
+<div class="section">
+  <h2>So on this Rose Day 🌹</h2>
+  <p>
+    I wanted to ask you something…<br>
+    softly.
+  </p>
+  <p class="rizz">
+    Would you let me be the reason<br>
+    you smile a little more?
+  </p>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">Yes 💗</button>
+    <button class="no" onclick="alert('Still wishing you a beautiful Rose Day 🌙')">No</button>
+  </div>
+</div>
+
+<div class="section" id="yesResult">
+  <div class="name">Anushka 🌹</div>
+
+  <p>
+    That “yes” feels warmer than roses.<br>
+    Softer than words.
+  </p>
+
+  <p class="rizz">
+    Guess Rose Day just became<br>
+    my favourite day now.
+  </p>
+
+  <p>
+    Thank you for choosing something<br>
+    gentle, honest, and real.
+  </p>
+</div>
+
+</div>
+
+<script>
+function openLetter(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("content").style.display="block";
+  document.body.style.overflow="auto";
+}
+
+/* rose petals */
+setInterval(()=>{
+  const p=document.createElement("span");
+  p.innerHTML="🌹";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=6+Math.random()*6+"s";
+  document.querySelector(".petals").appendChild(p);
+  setTimeout(()=>p.remove(),12000);
+},500);
+
+function sayYes(){
+  document.getElementById("yesResult").style.display="flex";
+  document.getElementById("yesResult").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+                             </html>
